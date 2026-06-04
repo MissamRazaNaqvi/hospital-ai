@@ -1,16 +1,36 @@
-import { patients } from "../data/patients";
 import {
   FaUsers,
   FaCalendarCheck,
   FaPills,
   FaPhoneAlt
 } from "react-icons/fa";
+import axios from 'axios';
+import { useEffect, useState } from "react";
 
 export default function AdminDashboard() {
+
+  const [patientsData, setPatientsData] = useState([])
+
+  async function patientsDatafunc(){
+    try {
+      const response = await axios.get('http://localhost:3000/api/patients');
+      if(response.statusText='OK'){
+        setPatientsData(response.data);
+      }
+
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    patientsDatafunc();
+  }, [])
+  
   return (
     <div className="min-h-screen bg-gray-50">
 
-      <div className="flex vnjfddf">
+      <div className="flex">
 
         {/* Sidebar */}
 
@@ -26,48 +46,23 @@ export default function AdminDashboard() {
             <button className="w-full text-left bg-teal-700 p-3 rounded-lg">
               Dashboard
             </button>
-
-            <button className="w-full text-left p-3">
-              Patients
-            </button>
-
-            <button className="w-full text-left p-3">
-              Appointments
-            </button>
-
-            <button className="w-full text-left p-3">
-              Medicines
-            </button>
-
-            <button className="w-full text-left p-3">
-              Calls / Agent
-            </button>
+            <button className="w-full text-left p-3">Patients</button>
+            <button className="w-full text-left p-3">Appointments</button>
+            <button className="w-full text-left p-3">Medicines</button>
+            <button className="w-full text-left p-3">Calls / Agent</button>
           </nav>
 
         </aside>
-
-        {/* Main */}
-
         <main className="flex-1 p-4 md:p-8">
-
-          {/* Header */}
-
           <div className="flex flex-col md:flex-row justify-between mb-8">
-
             <div>
-              <h2 className="text-gray-500">
-                Welcome Back
-              </h2>
-
-              <h1 className="text-3xl font-bold">
-                Admin Dashboard
-              </h1>
+              <h2 className="text-gray-500">Welcome Back</h2>
+              <h1 className="text-3xl font-bold">Admin Dashboard</h1>
             </div>
 
             <button className="mt-4 md:mt-0 border rounded-lg px-4 py-2">
               June 9 - June 15, 2026
             </button>
-
           </div>
 
           {/* Stats */}
@@ -195,27 +190,16 @@ export default function AdminDashboard() {
           </div>
 
           {/* Patients Table */}
-
           <div className="bg-white rounded-xl shadow mt-8 p-6 overflow-x-auto">
-
             <div className="flex justify-between mb-5">
-
-              <h2 className="text-xl font-bold">
-                Patients List
-              </h2>
-
+              <h2 className="text-xl font-bold">Patients List</h2>
               <button className="bg-teal-700 text-white px-4 py-2 rounded-lg">
                 Add Patient
               </button>
-
             </div>
-
             <table className="w-full min-w-[900px]">
-
               <thead>
-
                 <tr className="border-b">
-
                   <th className="text-left py-3">ID</th>
                   <th className="text-left py-3">Patient</th>
                   <th className="text-left py-3">Disease</th>
@@ -223,51 +207,28 @@ export default function AdminDashboard() {
                   <th className="text-left py-3">Next Appointment</th>
                   <th className="text-left py-3">Medicines</th>
                   <th className="text-left py-3">Status</th>
-
                 </tr>
-
               </thead>
-
               <tbody>
-
-                {patients.map((patient) => (
-
-                  <tr
-                    key={patient.id}
-                    className="border-b hover:bg-gray-50"
-                  >
+                {patientsData.map((patient) => (
+                  <tr key={patient.id} className="border-b hover:bg-gray-50">
                     <td className="py-4">{patient.id}</td>
-
-                    <td>{patient.name}</td>
-
+                    <td>{patient.patient}</td>
                     <td>{patient.disease}</td>
-
                     <td>{patient.firstAppointment}</td>
-
                     <td>{patient.nextAppointment}</td>
-
                     <td>{patient.medicines}</td>
-
-                    <td>
-                      <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                    <td><span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
                         {patient.status}
                       </span>
                     </td>
-
                   </tr>
-
                 ))}
-
               </tbody>
-
             </table>
-
           </div>
-
         </main>
-
       </div>
-
     </div>
   );
 }

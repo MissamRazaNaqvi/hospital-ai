@@ -6,7 +6,7 @@ export default function Home() {
         <div className="bg-[#FAF7F2] text-gray-800">
 
             {/* HERO SECTION */}
-            <section className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 items-center gap-8">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-12 grid md:grid-cols-2 items-center gap-8">
 
                 {/* Left Content */}
                 <div>
@@ -46,7 +46,7 @@ export default function Home() {
             </section>
 
             {/* SERVICES */}
-            <section className="max-w-6xl mx-auto px-4 py-10">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-10">
                 <h2 className="text-2xl font-semibold mb-6">
                     Comprehensive Skin Care Solutions
                 </h2>
@@ -70,7 +70,7 @@ export default function Home() {
             </section>
 
             {/* BEFORE AFTER */}
-            <section className="max-w-6xl mx-auto px-4 py-10">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-10">
                 <h2 className="text-2xl font-semibold mb-6">
                     Real Results, Proven Excellence
                 </h2>
@@ -87,7 +87,7 @@ export default function Home() {
             </section>
 
             {/* DOCTOR */}
-            <section className="max-w-6xl mx-auto px-4 py-10 bg-white rounded-xl shadow">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-10 bg-white rounded-xl shadow">
                 <div className="grid md:grid-cols-2 gap-6 items-center">
                     <img
                         src="https://images.unsplash.com/photo-1607746882042-944635dfe10e"
@@ -121,7 +121,7 @@ export default function Home() {
             </section>
 
             {/* LOCATIONS */}
-            <section className="max-w-6xl mx-auto px-4 py-10">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-10">
                 <h2 className="text-2xl font-semibold mb-6">
                     Our Locations
                 </h2>
@@ -140,7 +140,7 @@ export default function Home() {
             </section>
 
             {/* TESTIMONIAL */}
-            <section className="max-w-6xl mx-auto px-4 py-10">
+            <section className="max-w-[1920px] w-full mx-auto px-4 py-10">
                 <h2 className="text-2xl font-semibold mb-6">
                     What Our Patients Say
                 </h2>
