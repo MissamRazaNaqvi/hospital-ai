@@ -10,7 +10,7 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gray-50">
 
-      <div className="flex">
+      <div className="flex vnjfddf">
 
         {/* Sidebar */}
 
